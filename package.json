@@ -1,0 +1,47 @@
+{
+  "name": "smart-study-assistant",
+  "version": "1.0.0",
+  "description": "Open-source, local-first study workbench that turns course materials into structured preview, review, practice, mock exams, and a wrong-question notebook.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zulongztx-web/smart-study-assistant.git"
+  },
+  "keywords": [
+    "education",
+    "study",
+    "exam-review",
+    "ocr",
+    "pdf",
+    "react",
+    "vite"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:portable": "vite build --config vite.singlefile.config.js",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "lucide-react": "^1.78.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.1"
+  }
+}

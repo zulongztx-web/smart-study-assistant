@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --hydro-primary: #1b4965;
+    --hydro-primary-dark: #13354b;
+    --hydro-primary-light: #2c6e91;
+    --hydro-primary-soft: #eaf2f8;
+    --hydro-accent: #2d6a4f;
+    --hydro-accent-soft: #e8f5e9;
+    --hydro-warn: #d97706;
+    --hydro-warn-soft: #fef3c7;
+    --surface-canvas: #f4f7fa;
+    --surface-card: #ffffff;
+    --ink-primary: #1e293b;
+    --ink-secondary: #64748b;
+    --border-subtle: #dbe3ec;
+  }
+
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    scroll-behavior: smooth;
+    background-color: #f4f7fa;
+    color: #1e293b;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.38);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.58);
+}
+
+/* KaTeX polish */
+.katex-display {
+  margin: 0.65rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex {
+  font-size: 1.03em;
+}
+
+/* Source evidence highlight mark */
+mark.source-hl {
+  background-color: #fef08a;
+  color: #1e293b;
+  padding: 0.05rem 0.22rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+}
+
+/* Workbench comparison table */
+.wb-cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.wb-cmp-table th,
+.wb-cmp-table td {
+  border: 1px solid #dbe3ec;
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.wb-cmp-table th {
+  background: #f1f5f9;
+  color: #1b4965;
+  font-weight: 700;
+}
+
+.wb-cmp-table tr:nth-child(even) td {
+  background: #fafcfe;
+}
+
+/* Micro animations */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Print / Save as PDF rules */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
